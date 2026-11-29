@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>マイルたび｜アメックス提携航空会社ガイド</title>
+<style>
+:root{--bg:#eef8fc;--bg2:#f3fbe9;--card:#fff;--ink:#22405a;--sub:#5d7b90;--sky:#8fd3ec;--sky-d:#3a9bc4;--lime:#b9e27a;--lime-d:#6aa51f;--line:#d3e9f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14262f;--bg2:#1a2a1f;--card:#1d3340;--ink:#e6f3f9;--sub:#9db8c6;--sky:#2c6b86;--sky-d:#8fd3ec;--lime:#4d6f26;--lime-d:#c4e68a;--line:#2c4857}}
+:root[data-theme="dark"]{--bg:#14262f;--bg2:#1a2a1f;--card:#1d3340;--ink:#e6f3f9;--sub:#9db8c6;--sky:#2c6b86;--sky-d:#8fd3ec;--lime:#4d6f26;--lime-d:#c4e68a;--line:#2c4857}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);min-height:100vh}
+.hero{position:relative;overflow:hidden;padding:22px 18px 70px;background:linear-gradient(180deg,var(--sky) 0%,var(--bg) 100%)}
+.hero h1{margin:0;font-size:26px;display:flex;align-items:center;gap:8px;position:relative;z-index:2}
+.hero p{margin:6px 0 0;font-size:13px;color:var(--ink);opacity:.8;position:relative;z-index:2}
+.hero svg.art{position:absolute;right:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.wrap{max-width:760px;margin:-46px auto 40px;padding:0 14px;position:relative;z-index:3}
+.search{background:var(--card);border-radius:20px;padding:12px;box-shadow:0 6px 20px rgba(58,155,196,.18);border:2px solid var(--sky)}
+.sb{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:8px 12px}
+.sb input{flex:1;border:0;background:transparent;font-size:16px;color:var(--ink);outline:none;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--lime);border-color:var(--lime-d);font-weight:700}
+.count{margin:16px 4px 8px;font-size:14px;color:var(--sub)}
+.list{display:grid;gap:12px}
+.card{background:var(--card);border-radius:18px;padding:14px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(58,155,196,.1)}
+.top{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--lime));display:grid;place-items:center}
+.ico svg{width:26px;height:26px;fill:#fff}
+.nm{font-weight:700;font-size:17px}
+.pg{font-size:12.5px;color:var(--sub)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12.5px;padding:3px 10px;border-radius:999px;font-weight:700}
+.hnd{background:var(--sky);color:#0f3550}
+.nrt{background:var(--lime);color:#2c4a07}
+.no{background:var(--line);color:var(--sub)}
+:root[data-theme="dark"] .hnd,:root[data-theme="dark"] .nrt{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hnd,:root:not([data-theme="light"]) .nrt{color:#fff}}
+.rt{margin:10px 0 0;font-size:13.5px;display:flex;gap:6px;align-items:flex-start}
+.rt svg{flex:none;width:16px;height:16px;margin-top:2px;fill:var(--sky-d)}
+.note{margin:8px 0 0;font-size:12.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:8px}
+.empty{text-align:center;padding:30px 10px;color:var(--sub)}
+.foot{margin:20px 4px;font-size:12px;color:var(--sub);line-height:1.7}
+.foot a{color:var(--sky-d)}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tab{flex:1;border:2px solid var(--sky);background:var(--card);color:var(--ink);border-radius:16px;padding:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(58,155,196,.12)}.tab[aria-pressed="true"]{background:var(--sky);color:#0f3550}:root[data-theme="dark"] .tab[aria-pressed="true"]{color:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab[aria-pressed="true"]{color:#fff}}
+.sel{width:100%;margin-top:10px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-family:inherit}
+.aw{margin-top:10px;background:var(--bg);border-radius:12px;padding:8px 12px;font-size:13px}.aw summary{cursor:pointer;font-weight:700;color:var(--sky-d)}.aw dl{margin:8px 0 2px;display:grid;grid-template-columns:5.5em 1fr;gap:5px 8px}.aw dt{color:var(--sub)}.aw dd{margin:0}.aw a{color:var(--sky-d)}.aw .ok{font-size:11.5px;color:var(--sub);margin-top:6px}
+.sec{margin:18px 4px 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px}.sec svg{width:18px;height:18px;fill:var(--lime-d)}.sec small{font-weight:400;color:var(--sub);font-size:12.5px}
+.via{background:var(--lime);color:#2c4a07}:root[data-theme="dark"] .via{color:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .via{color:#fff}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol></svg>
+
+<header class="hero">
+  <svg class="art" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <g fill="#fff" opacity=".9"><ellipse cx="300" cy="38" rx="34" ry="11"/><ellipse cx="322" cy="30" rx="22" ry="11"/><ellipse cx="70" cy="110" rx="30" ry="9"/><ellipse cx="90" cy="104" rx="18" ry="9"/><ellipse cx="200" cy="130" rx="26" ry="8"/></g>
+    <path d="M20 140 C120 60 220 120 330 50" stroke="#fff" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round" fill="none"/>
+    <g transform="translate(330 50) rotate(-30) scale(1.5)" fill="#fff"><path transform="translate(-12 -12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></g>
+    <g transform="translate(365 90)"><ellipse cx="0" cy="0" rx="16" ry="19" fill="#b9e27a"/><path d="M-16 0 Q0 24 16 0" fill="#8fd3ec"/><rect x="-5" y="28" width="10" height="7" rx="2" fill="#c89b5a"/><path d="M-9 17 L-5 28 M9 17 L5 28" stroke="#6b7a85" stroke-width="1"/></g>
+  </svg>
+  <h1><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" style="filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))"><use href="#plane"/></svg>マイルたび</h1>
+  <p>アメックス・ポイントから交換できる航空会社と、羽田・成田の就航がひと目で分かる</p>
+  <p id="upd" style="font-size:12px"></p>
+</header>
+
+<main class="wrap">
+  <div class="tabs"><button class="tab" id="t1" aria-pressed="true">✈ 航空会社</button><button class="tab" id="t2" aria-pressed="false">📍 行き先</button><button class="tab" id="t3" aria-pressed="false">🔗 リンク集</button></div>
+  <div id="lp" hidden></div>
+  <div id="dp" hidden>
+    <div class="search">
+      <div class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a9bc4" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="dq" type="search" placeholder="行き先（国・都市）例：韓国、ソウル、ハワイ" aria-label="行き先" autocomplete="off"></div>
+      <select id="ds" class="sel" aria-label="国を選ぶ"><option value="">国をえらぶ（プルダウン）</option></select>
+      <div class="chips" id="dchips"></div>
+    </div>
+    <div id="dres"></div>
+  </div>
+  <div id="ap">
+  <div class="search">
+    <div class="sb">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a9bc4" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="航空会社名・都市・アライアンスで検索" aria-label="検索" autocomplete="off">
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip" data-f="all" aria-pressed="true">すべて</button>
+      <button class="chip" data-f="hnd" aria-pressed="false">羽田（HND）</button>
+      <button class="chip" data-f="nrt" aria-pressed="false">成田（NRT）</button>
+      <button class="chip" data-f="both" aria-pressed="false">両方</button>
+      <button class="chip" data-f="any" aria-pressed="false">羽田or成田</button>
+    </div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="list" id="list"></div>
+  </div>
+  <div class="foot">
+    ※提携航空会社13社は<a href="https://www.americanexpress.com/ja-jp/point/mile-point/airline/" target="_blank" rel="noopener">アメックス公式ページ</a>の掲載内容に基づきます（エティハド航空への移行は2026年6月に終了）。<br>
+    ※「行き先から」は羽田・成田発の直行便の目安と、アライアンス提携便の特典利用（ANA→アシアナ、デルタ→大韓航空など）を表示します。特典の空席・利用可否は各社で確認してください。<br>
+    ※特典航空券の必要マイル数・方式・サーチャージは改定が多いため、ANA・JAL以外は概要のみ目安で掲載しています。申し込み前に各社の公式サイトで確認してください。<br>
+    ※就航情報は目安です。路線・便数は季節やダイヤで変わるため、予約前に各社の公式サイトで確認してください。「要確認」は直近の運航状況が未確認の項目です。
+  </div>
+</main>
+
+<script>
+// h: 羽田就航, n: 成田就航, c: 要確認
+const A=[
+{name:"ANA",pg:"ANAマイレージクラブ",al:"スターアライアンス",h:1,n:1,r:"国内線・国際線ともに羽田が中心。成田は主にアジア・北米・欧州路線",note:"移行には年間参加費5,500円（税込）。プラチナ系カードは無料。年間移行上限あり"},
+{name:"日本航空（JAL）",pg:"JALマイレージバンク",al:"ワンワールド",h:1,n:1,r:"羽田から国内線・国際線多数。成田は北米・アジア・欧州などの国際線",note:"スカイ・トラベラー・カード2種はJALへ移行不可"},
+{name:"スカンジナビア航空（SAS）",pg:"ユーロボーナス",al:"スカイチーム",h:1,n:0,r:"コペンハーゲン ⇔ 羽田",note:"2026年11月時点で羽田線の運航を確認。ダイヤは公式サイトで確認してください"},
+{name:"エミレーツ航空",pg:"エミレーツ・スカイワーズ",al:"なし",h:1,n:1,r:"ドバイ ⇔ 羽田 / 成田",note:""},
+{name:"エールフランスKLM",pg:"フライング・ブルー",al:"スカイチーム",h:1,n:1,r:"パリ（CDG）⇔ 羽田、アムステルダム（AMS）⇔ 成田",note:"エールフランスとKLMのどちらにも使えるプログラム"},
+{name:"カタール航空",pg:"プリヴィレッジクラブ",al:"ワンワールド",h:1,n:1,r:"ドーハ ⇔ 羽田 / 成田",note:""},
+{name:"カンタス航空",pg:"カンタス・フリークエントフライヤー",al:"ワンワールド",h:1,n:0,r:"シドニー・ブリスベンなど ⇔ 羽田",note:"成田線は運航状況を要確認",c:1},
+{name:"キャセイパシフィック航空",pg:"アジア・マイル",al:"ワンワールド",h:1,n:1,r:"香港 ⇔ 羽田 / 成田",note:""},
+{name:"シンガポール航空",pg:"クリスフライヤー",al:"スターアライアンス",h:1,n:1,r:"シンガポール ⇔ 羽田 / 成田",note:""},
+{name:"タイ国際航空",pg:"ロイヤルオーキッドプラス",al:"スターアライアンス",h:1,n:1,r:"バンコク ⇔ 羽田 / 成田",note:""},
+{name:"デルタ航空",pg:"スカイマイル",al:"スカイチーム",h:1,n:1,r:"アトランタ・シアトル・ロサンゼルスなど ⇔ 羽田 / 成田",note:"北米路線は羽田発着が中心"},
+{name:"ブリティッシュ・エアウェイズ",pg:"エグゼクティブ・クラブ",al:"ワンワールド",h:1,n:0,r:"ロンドン（LHR）⇔ 羽田",note:""},
+{name:"ヴァージン アトランティック航空",pg:"フライングクラブ",al:"スカイチーム",h:0,n:0,c:1,r:"自社の東京直行便は運航状況を要確認",note:"提携社の便などを使う特典利用が中心になる可能性があります"}
+];
+// 特典航空券の情報（m:方式 / b:予約 / s:燃油サーチャージ / t:ポイント / u:公式リンク）
+const W={
+"ANA":{m:"区間（ゾーン）×シーズン（L・R・H）のチャート制。最低6,000マイルから",b:"ANA公式サイト",s:"ANA運航便は必要",t:"ANA便名で他社が運航するコードシェア便は、ANA特典としては使えません。提携社の便は提携社の特典として申し込みます",u:"https://www.ana.co.jp/amc/reference/tukau/award/int/index.html"},
+"日本航空（JAL）":{m:"基本マイル数＋空席状況で増える追加マイル（特典航空券PLUS）。シーズンはL・R・H",b:"JAL公式サイト（空席照会で必要マイル数を確認）",s:"JAL運航便は必要",t:"基本マイル数の席が埋まると追加マイルがかかります。ファーストはPLUSの対象外です",u:"https://www.jal.co.jp/jp/ja/jmb/award_renewal/routemiles.html"},
+"スカンジナビア航空（SAS）":{m:"スカイチーム加盟社の特典に利用",b:"SASのサイト・窓口",s:"便・会社による",t:"羽田⇔コペンハーゲン線を運航。日本線の特典は、スカイチーム提携社の便も選択肢になります"},
+"エミレーツ航空":{m:"区間・クラス別の必要マイル。空席状況で変わる",b:"エミレーツ公式サイト",s:"自社便は必要",t:"ドバイ経由の欧州・中東方面で検討しやすい"},
+"エールフランスKLM":{m:"変動制（日程・需要で必要マイルが変わる）。月替わりのプロモアワードあり",b:"エールフランス／KLM公式サイト",s:"自社便は必要",t:"スカイチーム便（大韓航空など）も同じマイルで探せます"},
+"カタール航空":{m:"Avios（距離ベース）を使う方式",b:"カタール航空公式サイト",s:"自社便は必要",t:"ワンワールド加盟社の特典にも使えます"},
+"カンタス航空":{m:"区間・クラス別のチャート。提携社特典もあり",b:"カンタス公式サイト",s:"自社便・提携社便で必要",t:"日本⇔豪州のほか、ワンワールド便にも使えます"},
+"キャセイパシフィック航空":{m:"区間（ゾーン）別のチャート制",b:"キャセイ公式サイト",s:"自社便は必要",t:"香港経由でアジア・欧州・豪州へ"},
+"シンガポール航空":{m:"区間別のチャート制。Saver／Advantageの2種類",b:"シンガポール航空公式サイト",s:"自社便は必要",t:"スターアライアンス加盟社の特典にも使えます"},
+"タイ国際航空":{m:"区間（ゾーン）別のチャート制",b:"タイ国際航空公式サイト",s:"自社便は必要",t:"スターアライアンス加盟社の特典にも使えます"},
+"デルタ航空":{m:"変動制（固定のチャートなし）",b:"デルタ公式サイト",s:"自社便は原則不要",t:"日程によって必要マイルが大きく変わるため、検索して確認"},
+"ブリティッシュ・エアウェイズ":{m:"Avios（距離＋ピーク・オフピーク）",b:"ブリティッシュ・エアウェイズ公式サイト",s:"自社便は高額になりやすい",t:"短距離なら使いやすい一方、長距離はサーチャージが重くなりがち"},
+"ヴァージン アトランティック航空":{m:"区間・クラス別。提携社（ANAなど）の特典が選択肢",b:"ヴァージン アトランティック公式サイト",s:"便による",t:"日本線はANA便を特典で使う方法が知られています"}
+};
+function award(a){
+  const w=W[a.name];if(!w)return"";
+  return '<details class="aw"><summary>🎫 特典航空券の情報</summary><dl><dt>方式</dt><dd>'+w.m+'</dd><dt>予約</dt><dd>'+w.b+'</dd><dt>燃油</dt><dd>'+w.s+'</dd><dt>ポイント</dt><dd>'+w.t+'</dd>'+(w.u?'<dt>公式</dt><dd><a href="'+w.u+'" target="_blank" rel="noopener">必要マイル数を見る</a></dd>':'')+'</dl>'+(w.u?'':'<div class="ok">※概要は目安です。必要マイル数は公式サイトで確認してください</div>')+'</details>';
+}
+const st={q:"",f:"all"};
+const $=id=>document.getElementById(id);
+const ic='<svg viewBox="0 0 24 24"><use href="#plane"/></svg>';
+function match(a){
+  if(st.f==="hnd"&&!a.h)return false;
+  if(st.f==="nrt"&&!a.n)return false;
+  if(st.f==="both"&&!(a.h&&a.n))return false;
+  if(st.f==="any"&&!(a.h||a.n))return false;
+  const t=(a.name+a.pg+a.al+a.r+a.note).toLowerCase().replace(/\s/g,"");
+  return !st.q||t.includes(st.q.toLowerCase().replace(/\s/g,""));
+}
+function render(){
+  const L=A.filter(match);
+  $("count").textContent=L.length+" 社が見つかりました（全"+A.length+"社）";
+  $("list").innerHTML=L.length?L.map(a=>{
+    const tags=(a.h?'<span class="tag hnd">羽田 HND</span>':'')+(a.n?'<span class="tag nrt">成田 NRT</span>':'')+((!a.h&&!a.n)?'<span class="tag no">羽田・成田：要確認</span>':'')+((a.c&&(a.h||a.n))?'<span class="tag no">一部要確認</span>':'');
+    return '<article class="card"><div class="top"><div class="ico">'+ic+'</div><div><div class="nm">'+a.name+'</div><div class="pg">'+a.pg+'・'+a.al+'</div></div></div><div class="tags">'+tags+'</div><div class="rt">'+ic+'<span>'+a.r+'</span></div>'+(a.note?'<div class="note">'+a.note+'</div>':'')+award(a)+'</article>';
+  }).join(""):'<div class="empty">条件に合う航空会社が見つかりませんでした</div>';
+}
+$("q").addEventListener("input",e=>{st.q=e.target.value;render()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.f=b.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()});
+render();
+/* ---- 行き先検索 ---- */
+// 国|別名|都市（羽田・成田発の直行便の目安）
+const D={
+"ANA":["韓国|korea ソウル|ソウル","中国|china アジア|北京・上海・大連・青島","台湾|taiwan アジア|台北","香港|hongkong アジア|香港","シンガポール|アジア|シンガポール","タイ|thailand アジア|バンコク","ベトナム|vietnam アジア|ハノイ・ホーチミン","フィリピン|アジア|マニラ","マレーシア|アジア|クアラルンプール","インドネシア|アジア|ジャカルタ","米国|usa アメリカ ハワイ hawaii 北米|ロサンゼルス・ニューヨーク・シアトル・ホノルルなど","カナダ|北米|バンクーバー","英国|イギリス ヨーロッパ 欧州 europe|ロンドン","フランス|ヨーロッパ 欧州 europe|パリ","ドイツ|ヨーロッパ 欧州 europe|フランクフルト・ミュンヘン","ベルギー|ヨーロッパ 欧州 europe|ブリュッセル","オーストラリア|australia オセアニア|シドニー"],
+"日本航空（JAL）":["韓国|korea ソウル|ソウル","中国|china アジア|北京・上海","台湾|taiwan アジア|台北","香港|hongkong アジア|香港","シンガポール|アジア|シンガポール","タイ|thailand アジア|バンコク","ベトナム|vietnam アジア|ハノイ・ホーチミン","フィリピン|アジア|マニラ","マレーシア|アジア|クアラルンプール","米国|usa アメリカ ハワイ hawaii 北米|ニューヨーク・ロサンゼルス・サンフランシスコ・シカゴ・ホノルルなど","カナダ|北米|バンクーバー","英国|イギリス ヨーロッパ 欧州 europe|ロンドン","フランス|ヨーロッパ 欧州 europe|パリ","ドイツ|ヨーロッパ 欧州 europe|フランクフルト","フィンランド|ヨーロッパ 欧州 europe|ヘルシンキ","オーストラリア|australia オセアニア|シドニー・メルボルン"],
+"スカンジナビア航空（SAS）":["デンマーク|北欧 ヨーロッパ 欧州 europe|コペンハーゲン"],
+"エミレーツ航空":["UAE|アラブ首長国連邦 中東|ドバイ"],
+"エールフランスKLM":["フランス|ヨーロッパ 欧州 europe|パリ","オランダ|ヨーロッパ 欧州 europe|アムステルダム"],
+"カタール航空":["カタール|中東|ドーハ"],
+"カンタス航空":["オーストラリア|australia オセアニア|シドニー・ブリスベンなど"],
+"キャセイパシフィック航空":["香港|hongkong アジア|香港"],
+"シンガポール航空":["シンガポール|アジア|シンガポール"],
+"タイ国際航空":["タイ|thailand アジア|バンコク"],
+"デルタ航空":["米国|usa アメリカ ハワイ hawaii 北米|アトランタ・シアトル・ロサンゼルス・ホノルルなど"],
+"ブリティッシュ・エアウェイズ":["英国|イギリス ヨーロッパ 欧州 europe|ロンドン"]
+};
+// 提携アライアンス内の、アメックス提携ではない航空会社
+const X={
+"スターアライアンス":[["アシアナ航空","韓国 korea ソウル"],["ルフトハンザ","ドイツ ヨーロッパ 欧州 europe フランクフルト"],["ユナイテッド航空","米国 usa アメリカ ハワイ 北米"],["エバー航空","台湾 taiwan アジア 台北"],["エア・カナダ","カナダ 北米"],["ターキッシュ エアラインズ","トルコ ヨーロッパ 欧州 europe"],["エア・ニュージーランド","ニュージーランド オセアニア"],["スイス インターナショナル エアラインズ","スイス ヨーロッパ 欧州 europe"],["オーストリア航空","オーストリア ヨーロッパ 欧州 europe"],["エア・インディア","インド アジア"]],
+"スカイチーム":[["大韓航空","韓国 korea ソウル"],["チャイナ エアライン","台湾 taiwan アジア 台北"],["ベトナム航空","ベトナム vietnam アジア"],["中国東方航空","中国 china アジア 上海"],["ガルーダ・インドネシア航空","インドネシア アジア"],["アエロメヒコ","メキシコ 北米"],["イタリア航空（ITA）","イタリア ヨーロッパ 欧州 europe"]],
+"ワンワールド":[["アメリカン航空","米国 usa アメリカ ハワイ 北米"],["マレーシア航空","マレーシア アジア"],["フィンエアー","フィンランド ヨーロッパ 欧州 europe"],["イベリア航空","スペイン ヨーロッパ 欧州 europe"],["アラスカ航空","米国 usa アメリカ 北米"]]
+};
+const hit=(s,q)=>s.toLowerCase().includes(q);
+const dparse=s=>{const[a,b,c]=s.split("|");return{c:a,t:a+" "+b+" "+c,city:c}};
+function dsearch(){
+  const q=$("dq").value.trim().toLowerCase().replace(/\s/g,"");
+  const ex=window.EX||"";
+  const box=$("dres");
+  if(!q){box.innerHTML='<div class="empty">行き先を入力するか、上のボタンを押してください</div>';return}
+  const direct=[],via=[];
+  A.forEach(a=>{
+    const hits=(D[a.name]||[]).map(dparse).filter(e=>ex?e.c===ex:hit(e.t,q));
+    if(hits.length){direct.push([a,hits]);return}
+    if(a.al=="なし")return;
+    const p=A.filter(b=>b!==a&&b.al==a.al&&(D[b.name]||[]).some(s=>{const e=dparse(s);return ex?e.c===ex:hit(e.t,q)})).map(b=>b.name);
+    const x=(X[a.al]||[]).filter(e=>ex?e[1].split(" ")[0]===ex:hit(e[1],q)).map(e=>e[0]);
+    const all=p.concat(x);
+    if(all.length)via.push([a,all]);
+  });
+  const card=(a,tags,line)=>'<article class="card"><div class="top"><div class="ico">'+ic+'</div><div><div class="nm">'+a.name+'</div><div class="pg">'+a.pg+'・'+a.al+'</div></div></div><div class="tags">'+tags+'</div><div class="rt">'+ic+'<span>'+line+'</span></div></article>';
+  let h='';
+  h+='<div class="sec">'+ic+'直行便で行ける会社<small>自社運航（羽田・成田発）</small></div>';
+  h+=direct.length?'<div class="list">'+direct.map(([a,hs])=>card(a,(a.h?'<span class="tag hnd">羽田 HND</span>':'')+(a.n?'<span class="tag nrt">成田 NRT</span>':''),hs.map(e=>e.c+"（"+e.city+"）").join("、"))).join("")+'</div>':'<div class="empty">この行き先の直行便はデータにありません</div>';
+  h+='<div class="sec">'+ic+'アライアンスの提携便で行ける会社<small>特典航空券で利用</small></div>';
+  h+=via.length?'<div class="list">'+via.map(([a,ps])=>card(a,'<span class="tag via">'+a.al+'</span>',ps.join("、")+" の便を特典で利用")).join("")+'</div>':'<div class="empty">該当なし</div>';
+  box.innerHTML=h;
+}
+["韓国","台湾","香港","タイ","ハワイ","米国","オーストラリア"].forEach(w=>{const b=document.createElement("button");b.className="chip";b.textContent=w;b.onclick=()=>{window.EX="";$("ds").value="";$("dq").value=w;dsearch()};$("dchips").appendChild(b)});
+$("dq").addEventListener("input",()=>{window.EX="";$("ds").value="";dsearch()});
+const G={"アジア":["韓国","中国","台湾","香港","シンガポール","タイ","ベトナム","フィリピン","マレーシア","インドネシア","インド"],"北米・ハワイ":["米国","ハワイ","カナダ","メキシコ"],"ヨーロッパ":["英国","フランス","ドイツ","オランダ","ベルギー","フィンランド","スペイン","イタリア","スイス","デンマーク","オーストリア","トルコ"],"中東":["UAE","カタール"],"オセアニア":["オーストラリア","ニュージーランド"]};
+Object.entries(G).forEach(([g,l])=>{const o=document.createElement("optgroup");o.label=g;l.forEach(c=>{const p=document.createElement("option");p.value=c;p.textContent=c;o.appendChild(p)});$("ds").appendChild(o)});
+$("ds").onchange=()=>{const v=$("ds").value;window.EX=v==="ハワイ"?"":v;$("dq").value=v;dsearch()};
+function tab(n){$("ap").hidden=n!==1;$("dp").hidden=n!==2;$("lp").hidden=n!==3;$("t3").setAttribute("aria-pressed",n===3);$("t1").setAttribute("aria-pressed",n===1);$("t2").setAttribute("aria-pressed",n===2);if(n===2)dsearch()}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);
+const UPDATED="2026年11月29日";
+$("upd").textContent="情報の確認日："+UPDATED;
+const L=[["アメックス",[["航空マイルへ移行（提携13社・手順）","https://www.americanexpress.com/ja-jp/point/mile-point/airline/"],["提携航空会社の一覧・連絡先","https://www.americanexpress.com/ja-jp/rewards/membership-rewards/travel/airlines"]]],["特典航空券の必要マイル数",[["ANA 国際線特典航空券","https://www.ana.co.jp/amc/reference/tukau/award/int/index.html"],["ANA シーズン・必要マイルチャート","https://www.ana.co.jp/ja/jp/guide/amc/award/international/terms"],["JAL 国際線特典航空券 必要マイル数","https://www.jal.co.jp/jp/ja/jmb/award_renewal/routemiles.html"]]],["各社の公式サイト",[["スカンジナビア航空（SAS）東京線","https://www.flysas.com/jp-ja/flight-routes/tokyo/copenhagen"],["エミレーツ航空","https://www.emirates.com/"],["エールフランス","https://www.airfrance.co.jp/"],["カタール航空","https://www.qatarairways.com/"],["カンタス航空","https://www.qantas.com/"],["キャセイパシフィック航空","https://www.cathaypacific.com/"],["シンガポール航空","https://www.singaporeair.com/"],["タイ国際航空","https://www.thaiairways.com/"],["デルタ航空","https://www.delta.com/"],["ブリティッシュ・エアウェイズ","https://www.britishairways.com/"],["ヴァージン アトランティック航空","https://www.virginatlantic.com/"]]]];
+const LOG=["アメックス公式ページで提携13社を確認。エティハド航空への移行終了（2026年6月）を反映","SASの羽田線（コペンハーゲン）の運航を確認し、就航情報を更新"];
+$("lp").innerHTML='<div class="card"><div class="nm">情報の確認日：'+UPDATED+'</div><div class="note" style="border:0;padding:0">'+LOG.map(x=>'・'+x).join('<br>')+'<br><br>最新に更新したいときは、Claudeに「マイルアプリを最新情報に更新して」と依頼してください。</div></div>'+L.map(g=>'<div class="sec">'+ic+g[0]+'</div><div class="list">'+g[1].map(l=>'<a class="card" style="text-decoration:none;color:var(--ink);font-size:14px" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a>').join('')+'</div>').join('');
+</script>
+</body>
+</html>
