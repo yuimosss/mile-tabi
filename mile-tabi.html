@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>マイルたび｜アメックス提携航空会社ガイド</title>
+<meta name="claude:search" content="アメックス・ポイントから交換できる提携航空会社と、羽田・成田の就航先をまとめたガイド。航空会社や行き先（国）から検索でき、特典航空券の概要やリンク集も見られる。淡い水色と黄緑のやさしいデザインで、旅行アプリやマイル管理に近い。">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="マイルたび">
 <style>
 :root{--bg:#eef8fc;--bg2:#f3fbe9;--card:#fff;--ink:#22405a;--sub:#5d7b90;--sky:#8fd3ec;--sky-d:#3a9bc4;--lime:#b9e27a;--lime-d:#6aa51f;--line:#d3e9f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14262f;--bg2:#1a2a1f;--card:#1d3340;--ink:#e6f3f9;--sub:#9db8c6;--sky:#2c6b86;--sky-d:#8fd3ec;--lime:#4d6f26;--lime-d:#c4e68a;--line:#2c4857}}
@@ -93,7 +98,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic
   <div class="list" id="list"></div>
   </div>
   <div class="foot">
-    ※提携航空会社13社は<a href="https://www.americanexpress.com/ja-jp/point/mile-point/airline/" target="_blank" rel="noopener">アメックス公式ページ</a>の掲載内容に基づきます（エティハド航空への移行は2026年6月に終了）。<br>
+    ※提携航空会社13社は<a href="https://www.americanexpress.com/ja-jp/point/mile-point/airline/" target="_blank" rel="noopener">アメックス公式ページ</a>の提携13社に基づきます（エティハド航空への移行は2026年6月に終了）。フィンエアーは報道に基づく掲載で、要確認です。<br>
     ※「行き先から」は羽田・成田発の直行便の目安と、アライアンス提携便の特典利用（ANA→アシアナ、デルタ→大韓航空など）を表示します。特典の空席・利用可否は各社で確認してください。<br>
     ※特典航空券の必要マイル数・方式・サーチャージは改定が多いため、ANA・JAL以外は概要のみ目安で掲載しています。申し込み前に各社の公式サイトで確認してください。<br>
     ※就航情報は目安です。路線・便数は季節やダイヤで変わるため、予約前に各社の公式サイトで確認してください。「要確認」は直近の運航状況が未確認の項目です。
@@ -106,6 +111,7 @@ const A=[
 {name:"ANA",pg:"ANAマイレージクラブ",al:"スターアライアンス",h:1,n:1,r:"国内線・国際線ともに羽田が中心。成田は主にアジア・北米・欧州路線",note:"移行には年間参加費5,500円（税込）。プラチナ系カードは無料。年間移行上限あり"},
 {name:"日本航空（JAL）",pg:"JALマイレージバンク",al:"ワンワールド",h:1,n:1,r:"羽田から国内線・国際線多数。成田は北米・アジア・欧州などの国際線",note:"スカイ・トラベラー・カード2種はJALへ移行不可"},
 {name:"スカンジナビア航空（SAS）",pg:"ユーロボーナス",al:"スカイチーム",h:1,n:0,r:"コペンハーゲン ⇔ 羽田",note:"2026年11月時点で羽田線の運航を確認。ダイヤは公式サイトで確認してください"},
+{name:"フィンエアー",pg:"フィンエアー・プラス",al:"ワンワールド",h:1,n:1,c:1,r:"ヘルシンキ ⇔ 羽田 / 成田",note:"2026年5月の報道で、アメックスからの移行が可能と伝えられています。公式の提携一覧（13社）には載っていないため、移行できるかをアメックスで確認してください"},
 {name:"エミレーツ航空",pg:"エミレーツ・スカイワーズ",al:"なし",h:1,n:1,r:"ドバイ ⇔ 羽田 / 成田",note:""},
 {name:"エールフランスKLM",pg:"フライング・ブルー",al:"スカイチーム",h:1,n:1,r:"パリ（CDG）⇔ 羽田、アムステルダム（AMS）⇔ 成田",note:"エールフランスとKLMのどちらにも使えるプログラム"},
 {name:"カタール航空",pg:"プリヴィレッジクラブ",al:"ワンワールド",h:1,n:1,r:"ドーハ ⇔ 羽田 / 成田",note:""},
@@ -122,6 +128,7 @@ const W={
 "ANA":{m:"区間（ゾーン）×シーズン（L・R・H）のチャート制。最低6,000マイルから",b:"ANA公式サイト",s:"ANA運航便は必要",t:"ANA便名で他社が運航するコードシェア便は、ANA特典としては使えません。提携社の便は提携社の特典として申し込みます",u:"https://www.ana.co.jp/amc/reference/tukau/award/int/index.html"},
 "日本航空（JAL）":{m:"基本マイル数＋空席状況で増える追加マイル（特典航空券PLUS）。シーズンはL・R・H",b:"JAL公式サイト（空席照会で必要マイル数を確認）",s:"JAL運航便は必要",t:"基本マイル数の席が埋まると追加マイルがかかります。ファーストはPLUSの対象外です",u:"https://www.jal.co.jp/jp/ja/jmb/award_renewal/routemiles.html"},
 "スカンジナビア航空（SAS）":{m:"スカイチーム加盟社の特典に利用",b:"SASのサイト・窓口",s:"便・会社による",t:"羽田⇔コペンハーゲン線を運航。日本線の特典は、スカイチーム提携社の便も選択肢になります"},
+"フィンエアー":{m:"区間・クラス別に必要ポイントが決まる方式（詳細は公式サイトで確認）",b:"フィンエアー公式サイト",s:"自社便は必要",t:"ワンワールド加盟社の特典にも使える可能性があります"},
 "エミレーツ航空":{m:"区間・クラス別の必要マイル。空席状況で変わる",b:"エミレーツ公式サイト",s:"自社便は必要",t:"ドバイ経由の欧州・中東方面で検討しやすい"},
 "エールフランスKLM":{m:"変動制（日程・需要で必要マイルが変わる）。月替わりのプロモアワードあり",b:"エールフランス／KLM公式サイト",s:"自社便は必要",t:"スカイチーム便（大韓航空など）も同じマイルで探せます"},
 "カタール航空":{m:"Avios（距離ベース）を使う方式",b:"カタール航空公式サイト",s:"自社便は必要",t:"ワンワールド加盟社の特典にも使えます"},
@@ -165,6 +172,7 @@ const D={
 "ANA":["韓国|korea ソウル|ソウル","中国|china アジア|北京・上海・大連・青島","台湾|taiwan アジア|台北","香港|hongkong アジア|香港","シンガポール|アジア|シンガポール","タイ|thailand アジア|バンコク","ベトナム|vietnam アジア|ハノイ・ホーチミン","フィリピン|アジア|マニラ","マレーシア|アジア|クアラルンプール","インドネシア|アジア|ジャカルタ","米国|usa アメリカ ハワイ hawaii 北米|ロサンゼルス・ニューヨーク・シアトル・ホノルルなど","カナダ|北米|バンクーバー","英国|イギリス ヨーロッパ 欧州 europe|ロンドン","フランス|ヨーロッパ 欧州 europe|パリ","ドイツ|ヨーロッパ 欧州 europe|フランクフルト・ミュンヘン","ベルギー|ヨーロッパ 欧州 europe|ブリュッセル","オーストラリア|australia オセアニア|シドニー"],
 "日本航空（JAL）":["韓国|korea ソウル|ソウル","中国|china アジア|北京・上海","台湾|taiwan アジア|台北","香港|hongkong アジア|香港","シンガポール|アジア|シンガポール","タイ|thailand アジア|バンコク","ベトナム|vietnam アジア|ハノイ・ホーチミン","フィリピン|アジア|マニラ","マレーシア|アジア|クアラルンプール","米国|usa アメリカ ハワイ hawaii 北米|ニューヨーク・ロサンゼルス・サンフランシスコ・シカゴ・ホノルルなど","カナダ|北米|バンクーバー","英国|イギリス ヨーロッパ 欧州 europe|ロンドン","フランス|ヨーロッパ 欧州 europe|パリ","ドイツ|ヨーロッパ 欧州 europe|フランクフルト","フィンランド|ヨーロッパ 欧州 europe|ヘルシンキ","オーストラリア|australia オセアニア|シドニー・メルボルン"],
 "スカンジナビア航空（SAS）":["デンマーク|北欧 ヨーロッパ 欧州 europe|コペンハーゲン"],
+"フィンエアー":["フィンランド|ヨーロッパ 欧州 europe|ヘルシンキ"],
 "エミレーツ航空":["UAE|アラブ首長国連邦 中東|ドバイ"],
 "エールフランスKLM":["フランス|ヨーロッパ 欧州 europe|パリ","オランダ|ヨーロッパ 欧州 europe|アムステルダム"],
 "カタール航空":["カタール|中東|ドーハ"],
@@ -179,7 +187,7 @@ const D={
 const X={
 "スターアライアンス":[["アシアナ航空","韓国 korea ソウル"],["ルフトハンザ","ドイツ ヨーロッパ 欧州 europe フランクフルト"],["ユナイテッド航空","米国 usa アメリカ ハワイ 北米"],["エバー航空","台湾 taiwan アジア 台北"],["エア・カナダ","カナダ 北米"],["ターキッシュ エアラインズ","トルコ ヨーロッパ 欧州 europe"],["エア・ニュージーランド","ニュージーランド オセアニア"],["スイス インターナショナル エアラインズ","スイス ヨーロッパ 欧州 europe"],["オーストリア航空","オーストリア ヨーロッパ 欧州 europe"],["エア・インディア","インド アジア"]],
 "スカイチーム":[["大韓航空","韓国 korea ソウル"],["チャイナ エアライン","台湾 taiwan アジア 台北"],["ベトナム航空","ベトナム vietnam アジア"],["中国東方航空","中国 china アジア 上海"],["ガルーダ・インドネシア航空","インドネシア アジア"],["アエロメヒコ","メキシコ 北米"],["イタリア航空（ITA）","イタリア ヨーロッパ 欧州 europe"]],
-"ワンワールド":[["アメリカン航空","米国 usa アメリカ ハワイ 北米"],["マレーシア航空","マレーシア アジア"],["フィンエアー","フィンランド ヨーロッパ 欧州 europe"],["イベリア航空","スペイン ヨーロッパ 欧州 europe"],["アラスカ航空","米国 usa アメリカ 北米"]]
+"ワンワールド":[["アメリカン航空","米国 usa アメリカ ハワイ 北米"],["マレーシア航空","マレーシア アジア"],["イベリア航空","スペイン ヨーロッパ 欧州 europe"],["アラスカ航空","米国 usa アメリカ 北米"]]
 };
 const hit=(s,q)=>s.toLowerCase().includes(q);
 const dparse=s=>{const[a,b,c]=s.split("|");return{c:a,t:a+" "+b+" "+c,city:c}};
@@ -213,10 +221,10 @@ Object.entries(G).forEach(([g,l])=>{const o=document.createElement("optgroup");o
 $("ds").onchange=()=>{const v=$("ds").value;window.EX=v==="ハワイ"?"":v;$("dq").value=v;dsearch()};
 function tab(n){$("ap").hidden=n!==1;$("dp").hidden=n!==2;$("lp").hidden=n!==3;$("t3").setAttribute("aria-pressed",n===3);$("t1").setAttribute("aria-pressed",n===1);$("t2").setAttribute("aria-pressed",n===2);if(n===2)dsearch()}
 $("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);
-const UPDATED="2026年11月29日";
+const UPDATED="2026年12月14日";
 $("upd").textContent="情報の確認日："+UPDATED;
 const L=[["アメックス",[["航空マイルへ移行（提携13社・手順）","https://www.americanexpress.com/ja-jp/point/mile-point/airline/"],["提携航空会社の一覧・連絡先","https://www.americanexpress.com/ja-jp/rewards/membership-rewards/travel/airlines"]]],["特典航空券の必要マイル数",[["ANA 国際線特典航空券","https://www.ana.co.jp/amc/reference/tukau/award/int/index.html"],["ANA シーズン・必要マイルチャート","https://www.ana.co.jp/ja/jp/guide/amc/award/international/terms"],["JAL 国際線特典航空券 必要マイル数","https://www.jal.co.jp/jp/ja/jmb/award_renewal/routemiles.html"]]],["各社の公式サイト",[["スカンジナビア航空（SAS）東京線","https://www.flysas.com/jp-ja/flight-routes/tokyo/copenhagen"],["エミレーツ航空","https://www.emirates.com/"],["エールフランス","https://www.airfrance.co.jp/"],["カタール航空","https://www.qatarairways.com/"],["カンタス航空","https://www.qantas.com/"],["キャセイパシフィック航空","https://www.cathaypacific.com/"],["シンガポール航空","https://www.singaporeair.com/"],["タイ国際航空","https://www.thaiairways.com/"],["デルタ航空","https://www.delta.com/"],["ブリティッシュ・エアウェイズ","https://www.britishairways.com/"],["ヴァージン アトランティック航空","https://www.virginatlantic.com/"]]]];
-const LOG=["アメックス公式ページで提携13社を確認。エティハド航空への移行終了（2026年6月）を反映","SASの羽田線（コペンハーゲン）の運航を確認し、就航情報を更新"];
+const LOG=["アメックス公式ページで提携13社を再確認。報道をもとにフィンエアー（要確認）を追加","アメックス公式ページで提携13社を確認。エティハド航空への移行終了（2026年6月）を反映","SASの羽田線（コペンハーゲン）の運航を確認し、就航情報を更新"];
 $("lp").innerHTML='<div class="card"><div class="nm">情報の確認日：'+UPDATED+'</div><div class="note" style="border:0;padding:0">'+LOG.map(x=>'・'+x).join('<br>')+'<br><br>最新に更新したいときは、Claudeに「マイルアプリを最新情報に更新して」と依頼してください。</div></div>'+L.map(g=>'<div class="sec">'+ic+g[0]+'</div><div class="list">'+g[1].map(l=>'<a class="card" style="text-decoration:none;color:var(--ink);font-size:14px" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a>').join('')+'</div>').join('');
 </script>
 </body>
